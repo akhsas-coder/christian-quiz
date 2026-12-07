@@ -271,11 +271,15 @@
 
     .ad-box {
       border: 1px dashed #cbd5e1;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border-radius: 16px;
       padding: 14px;
       text-align: center;
       margin: 16px 0;
+    }
+
+    .ad-slot + .ad-slot {
+      margin-top: 12px;
     }
 
     .ad-box img {
@@ -313,16 +317,21 @@
     <section class="hero">
       <div class="hero-tag">منصة تفاعلية للأسئلة والمراجعة</div>
       <h1>اختبر معرفتك الكتابية والتاريخية</h1>
-      <p>اختر القسم المناسب، أجب ضمن الوقت المحدد، وراجع الإجابات مع الشرح الفوري لكل سؤال.</p>
+      <p>اختر الاختبار أو القسم المناسب، أجب ضمن الوقت المحدد، وراجع الإجابات مع الشرح الفوري لكل سؤال.</p>
     </section>
 
     <div id="ad-top" class="ad-box hidden"></div>
 
     <section id="setup-box" class="card">
       <h2 style="margin: 0 0 6px;">إعداد الاختبار</h2>
-      <p style="margin: 0; color: var(--muted);">حدد القسم ومدة الإجابة لكل سؤال ثم ابدأ.</p>
+      <p id="quiz-desc-text" style="margin: 0; color: var(--muted);">اختر الاختبار أو القسم ومدة الإجابة لكل سؤال ثم ابدأ.</p>
 
       <div class="controls-grid">
+        <div class="field">
+          <label for="quiz-select">الاختبار</label>
+          <select id="quiz-select" onchange="onQuizChange()"></select>
+        </div>
+
         <div class="field">
           <label for="category-select">القسم</label>
           <select id="category-select">
@@ -378,26 +387,29 @@
   </main>
 
   <script>
+    const DEFAULT_QUIZZES = [
+      { id: "general", title: "الاختبار العام الشامل", category: "الكل", limit: 0, time: 30, desc: "أسئلة متنوعة من مختلف الأقسام" },
+      { id: "ot", title: "اختبار العهد القديم", category: "العهد القديم", limit: 0, time: 30, desc: "شخصيات وأحداث العهد القديم" },
+      { id: "nt", title: "اختبار العهد الجديد", category: "العهد الجديد", limit: 0, time: 30, desc: "الأناجيل والرسل وأعمال الرسل" }
+    ];
+
     const DEFAULT_QUESTIONS = [
       {
-        id: 1,
-        category: "العهد الجديد",
+        id: 1, quizId: "nt", category: "العهد الجديد", optCount: 4,
         question: "في أي مدينة وُلد السيد المسيح بحسب الإنجيل؟",
         options: ["الناصرة", "بيت لحم", "أورشليم", "أريحا"],
         answer: 1,
         explanation: "وُلد في بيت لحم اليهودية كما ورد في إنجيل متى ولوقا."
       },
       {
-        id: 2,
-        category: "العهد القديم",
+        id: 2, quizId: "ot", category: "العهد القديم", optCount: 3,
         question: "من هو النبي الذي قاد الشعب عبر البحر الأحمر؟",
-        options: ["إيليا", "موسى", "يشوع", "داود"],
+        options: ["إيليا", "موسى", "يشوع"],
         answer: 1,
         explanation: "قاد موسى الشعب في سفر الخروج."
       },
       {
-        id: 3,
-        category: "العهد الجديد",
+        id: 3, quizId: "nt", category: "العهد الجديد", optCount: 4,
         question: "كم كان عدد التلاميذ الاثني عشر الذين اختارهم يسوع؟",
         options: ["10", "12", "7", "70"],
         answer: 1,
@@ -405,38 +417,128 @@
       }
     ];
 
+    function loadData(key, fallback) {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      try { return JSON.parse(raw); } catch { return fallback; }
+    }
+
+    function getQuizzes() {
+      return loadData("cq_quizzes", DEFAULT_QUIZZES);
+    }
+
     function getQuestions() {
-      const saved = localStorage.getItem("cq_questions");
-      return saved ? JSON.parse(saved) : DEFAULT_QUESTIONS;
+      return loadData("cq_questions", DEFAULT_QUESTIONS);
+    }
+
+    function injectHtmlWithScripts(container, html) {
+      const slot = document.createElement("div");
+      slot.className = "ad-slot";
+      slot.innerHTML = html;
+      slot.querySelectorAll("script").forEach(oldScript => {
+        const s = document.createElement("script");
+        Array.from(oldScript.attributes).forEach(attr => s.setAttribute(attr.name, attr.value));
+        s.textContent = oldScript.textContent;
+        oldScript.replaceWith(s);
+      });
+      container.appendChild(slot);
     }
 
     function renderAds() {
-      const raw = localStorage.getItem("cq_ads");
-      if (!raw) return;
-      const ads = JSON.parse(raw);
+      const gAds = loadData("cq_google_ads", { enabled: false, script: "", top: "", bottom: "" });
+      const otherAds = loadData("cq_other_ads", []).filter(ad => ad.enabled);
+
+      if (gAds.enabled && gAds.script && gAds.script.trim()) {
+        const headScripts = document.createElement("div");
+        injectHtmlWithScripts(headScripts, gAds.script);
+        document.head.appendChild(headScripts);
+      }
+
       ["top", "bottom"].forEach(pos => {
-        const el = document.getElementById("ad-" + pos);
-        const ad = ads[pos];
-        if (!ad || !ad.enabled) return;
-        el.classList.remove("hidden");
-        if (ad.type === "code" && ad.code) {
-          el.innerHTML = ad.code;
-        } else if (ad.type === "image" && ad.imageUrl) {
-          el.innerHTML = ad.linkUrl
-            ? `<a href="${ad.linkUrl}" target="_blank" rel="noopener"><img src="${ad.imageUrl}" alt="إعلان" /></a>`
-            : `<img src="${ad.imageUrl}" alt="إعلان" />`;
+        const box = document.getElementById("ad-" + pos);
+        box.innerHTML = "";
+        let hasContent = false;
+
+        if (gAds.enabled && gAds[pos] && gAds[pos].trim()) {
+          injectHtmlWithScripts(box, gAds[pos]);
+          hasContent = true;
         }
+
+        otherAds
+          .filter(ad => ad.pos === pos)
+          .forEach(ad => {
+            if (ad.type === "code" && ad.code && ad.code.trim()) {
+              injectHtmlWithScripts(box, ad.code);
+              hasContent = true;
+            } else if (ad.type === "image" && ad.img) {
+              const imgHtml = ad.link
+                ? `<a href="${ad.link}" target="_blank" rel="noopener"><img src="${ad.img}" alt="${ad.title || "إعلان"}" /></a>`
+                : `<img src="${ad.img}" alt="${ad.title || "إعلان"}" />`;
+              injectHtmlWithScripts(box, imgHtml);
+              hasContent = true;
+            }
+          });
+
+        box.classList.toggle("hidden", !hasContent);
       });
+    }
+
+    function populateQuizzes() {
+      const quizzes = getQuizzes();
+      const select = document.getElementById("quiz-select");
+      select.innerHTML = quizzes.map(qz => `<option value="${qz.id}">${qz.title}</option>`).join("");
+      onQuizChange();
+    }
+
+    function onQuizChange() {
+      const quizzes = getQuizzes();
+      const selectedId = document.getElementById("quiz-select").value;
+      const qz = quizzes.find(x => x.id === selectedId);
+      if (!qz) return;
+
+      document.getElementById("quiz-desc-text").textContent =
+        qz.desc || "حدد القسم ومدة الإجابة لكل سؤال ثم ابدأ.";
+
+      if (qz.time) {
+        const timeSel = document.getElementById("time-select");
+        const exists = Array.from(timeSel.options).some(o => Number(o.value) === Number(qz.time));
+        if (exists) timeSel.value = String(qz.time);
+      }
+
+      if (qz.category && qz.category !== "الكل") {
+        const catSel = document.getElementById("category-select");
+        const exists = Array.from(catSel.options).some(o => o.value === qz.category);
+        if (exists) catSel.value = qz.category;
+      }
     }
 
     let pool = [], idx = 0, score = 0, timerId = null, timeLeft = 30, reviews = [];
 
     function startQuiz() {
+      const quizId = document.getElementById("quiz-select").value;
       const cat = document.getElementById("category-select").value;
-      timeLeft = parseInt(document.getElementById("time-select").value, 10);
+      timeLeft = parseInt(document.getElementById("time-select").value, 10) || 30;
+
+      const quizzes = getQuizzes();
+      const currentQuiz = quizzes.find(x => x.id === quizId);
       const all = getQuestions();
-      pool = cat === "الكل" ? [...all] : all.filter(q => q.category === cat);
-      if (pool.length === 0) pool = [...all];
+
+      let filtered = all.filter(q => {
+        const matchQuiz = !quizId || quizId === "general" || q.quizId === quizId;
+        const matchCat = cat === "الكل" || q.category === cat;
+        return matchQuiz && matchCat;
+      });
+
+      if (filtered.length === 0) {
+        filtered = cat === "الكل" ? [...all] : all.filter(q => q.category === cat);
+      }
+      if (filtered.length === 0) filtered = [...all];
+
+      if (currentQuiz && Number(currentQuiz.limit) > 0 && filtered.length > Number(currentQuiz.limit)) {
+        filtered = filtered.slice(0, Number(currentQuiz.limit));
+      }
+
+      pool = filtered;
       idx = 0;
       score = 0;
       reviews = [];
@@ -461,11 +563,13 @@
 
       const optsBox = document.getElementById("options-box");
       optsBox.innerHTML = "";
-      q.options.forEach((opt, i) => {
+      const activeOptions = (q.options || []).slice(0, q.optCount || q.options.length);
+
+      activeOptions.forEach((opt, i) => {
         const btn = document.createElement("button");
         btn.className = "option-btn";
         btn.textContent = opt;
-        btn.onclick = () => selectAnswer(i, btn);
+        btn.onclick = () => selectAnswer(i, btn, activeOptions);
         optsBox.appendChild(btn);
       });
 
@@ -474,24 +578,26 @@
         document.getElementById("q-timer").textContent = `${currentSec}ث`;
         if (currentSec <= 0) {
           clearInterval(timerId);
-          selectAnswer(-1, null);
+          selectAnswer(-1, null, activeOptions);
         }
       }, 1000);
     }
 
-    function selectAnswer(chosen, clickedBtn) {
+    function selectAnswer(chosen, clickedBtn, activeOptions) {
       clearInterval(timerId);
       const q = pool[idx];
       const buttons = document.querySelectorAll(".option-btn");
       buttons.forEach(b => (b.disabled = true));
 
-      const isCorrect = chosen === q.answer;
+      const correctIndex = Math.min(Number(q.answer || 0), activeOptions.length - 1);
+      const isCorrect = chosen === correctIndex;
       if (isCorrect) score++;
+
       if (clickedBtn) {
         clickedBtn.classList.add(isCorrect ? "correct" : "wrong");
       }
-      if (buttons[q.answer]) {
-        buttons[q.answer].classList.add("correct");
+      if (buttons[correctIndex]) {
+        buttons[correctIndex].classList.add("correct");
       }
 
       const fb = document.getElementById("feedback-box");
@@ -505,8 +611,8 @@
 
       reviews.push({
         question: q.question,
-        chosenText: chosen >= 0 ? q.options[chosen] : "لم يتم الاختيار",
-        correctText: q.options[q.answer],
+        chosenText: chosen >= 0 ? activeOptions[chosen] : "لم يتم الاختيار",
+        correctText: activeOptions[correctIndex],
         isCorrect
       });
 
@@ -540,6 +646,7 @@
         .join("");
     }
 
+    populateQuizzes();
     renderAds();
   </script>
 </body>
