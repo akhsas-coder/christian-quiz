@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مكتبة الفيديو — نور المعرفة</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --accent: #b45309;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ee;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top right, rgba(30, 58, 138, 0.10), transparent 42%),
+        radial-gradient(circle at bottom left, rgba(180, 83, 9, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 14px rgba(30, 58, 138, 0.22);
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: 0.2s ease;
+    }
+
+    nav a:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    nav a.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 26px auto;
+      padding: 0 16px 40px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 65%, #2563eb 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 16px 34px rgba(30, 58, 138, 0.2);
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    iframe, video {
+      width: 100%;
+      height: 200px;
+      border-radius: 14px;
+      border: 0;
+      background: #0f172a;
+    }
+
+    h3 {
+      margin: 12px 0 6px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <span>نور المعرفة</span>
+      </div>
+      <nav>
+        <a href="index.html">الاختبارات</a>
+        <a href="videos.html" class="active">الفيديوهات</a>
+        <a href="admin.html">لوحة التحكم</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>مكتبة الفيديوهات والتأملات</h1>
+      <p>شاهد الدروس والشروحات المضافة من لوحة التحكم بسهولة.</p>
+    </section>
+
+    <div id="videos-grid" class="grid"></div>
+  </main>
+
+  <script>
+    const DEFAULT_VIDEOS = [
+      {
+        title: "مقدمة في قراءة الكتاب المقدس",
+        desc: "إرشادات عملية لفهم السياق التاريخي والروحي للنصوص.",
+        url: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+      }
+    ];
+
+    function getYoutubeEmbed(url) {
+      const watchMatch = url.match(/[?&]v=([^&]+)/);
+      if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
+      const shortMatch = url.match(/youtu\.be\/([^?&]+)/);
+      if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}`;
+      return url;
+    }
+
+    const saved = localStorage.getItem("cq_videos");
+    const videos = saved ? JSON.parse(saved) : DEFAULT_VIDEOS;
+    const grid = document.getElementById("videos-grid");
+
+    if (videos.length === 0) {
+      grid.innerHTML = `<div class="card"><p>لا توجد فيديوهات مضافة حالياً. يمكنك إضافتها من لوحة التحكم.</p></div>`;
+    } else {
+      grid.innerHTML = videos.map(v => {
+        const isDirectVideo = /\.(mp4|webm|ogg)(\?|$)/i.test(v.url);
+        const mediaHtml = isDirectVideo
+          ? `<video controls src="${v.url}"></video>`
+          : `<iframe src="${getYoutubeEmbed(v.url)}" allowfullscreen loading="lazy"></iframe>`;
+        return `
+          <div class="card">
+            ${mediaHtml}
+            <h3>${v.title}</h3>
+            <p>${v.desc || ""}</p>
+          </div>
+        `;
+      }).join("");
+    }
+  </script>
+</body>
+</html>
