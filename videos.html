@@ -162,6 +162,25 @@
       color: var(--muted);
       font-size: 0.94rem;
     }
+
+    .ad-box {
+      border: 1px dashed #cbd5e1;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin: 18px 0;
+    }
+
+    .ad-box img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 12px;
+    }
+
+    .hidden {
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -185,6 +204,7 @@
       <p>شاهد الدروس والشروحات المضافة من لوحة التحكم بسهولة.</p>
     </section>
 
+    <div id="ad-videos" class="ad-box hidden"></div>
     <div id="videos-grid" class="grid"></div>
   </main>
 
@@ -193,9 +213,16 @@
       {
         title: "مقدمة في قراءة الكتاب المقدس",
         desc: "إرشادات عملية لفهم السياق التاريخي والروحي للنصوص.",
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        active: true
       }
     ];
+
+    function loadData(key, fallback) {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      try { return JSON.parse(raw); } catch { return fallback; }
+    }
 
     function getYoutubeEmbed(url) {
       const watchMatch = url.match(/[?&]v=([^&]+)/);
@@ -205,27 +232,52 @@
       return url;
     }
 
-    const saved = localStorage.getItem("cq_videos");
-    const videos = saved ? JSON.parse(saved) : DEFAULT_VIDEOS;
+    function renderVideoAds() {
+      const otherAds = loadData("cq_other_ads", []).filter(ad => ad.enabled && ad.pos === "videos");
+      const box = document.getElementById("ad-videos");
+      if (!otherAds.length) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      box.innerHTML = otherAds
+        .map(ad => {
+          if (ad.type === "code" && ad.code) return `<div>${ad.code}</div>`;
+          if (ad.type === "image" && ad.img) {
+            return ad.link
+              ? `<div><a href="${ad.link}" target="_blank" rel="noopener"><img src="${ad.img}" alt="${ad.title || "إعلان"}" /></a></div>`
+              : `<div><img src="${ad.img}" alt="${ad.title || "إعلان"}" /></div>`;
+          }
+          return "";
+        })
+        .join("");
+    }
+
+    const saved = loadData("cq_videos", DEFAULT_VIDEOS);
+    const videos = saved.filter(v => v.active !== false);
     const grid = document.getElementById("videos-grid");
 
     if (videos.length === 0) {
-      grid.innerHTML = `<div class="card"><p>لا توجد فيديوهات مضافة حالياً. يمكنك إضافتها من لوحة التحكم.</p></div>`;
+      grid.innerHTML = `<div class="card"><p>لا توجد فيديوهات ظاهرة حالياً. يمكنك إضافتها أو تفعيلها من لوحة التحكم.</p></div>`;
     } else {
-      grid.innerHTML = videos.map(v => {
-        const isDirectVideo = /\.(mp4|webm|ogg)(\?|$)/i.test(v.url);
-        const mediaHtml = isDirectVideo
-          ? `<video controls src="${v.url}"></video>`
-          : `<iframe src="${getYoutubeEmbed(v.url)}" allowfullscreen loading="lazy"></iframe>`;
-        return `
-          <div class="card">
-            ${mediaHtml}
-            <h3>${v.title}</h3>
-            <p>${v.desc || ""}</p>
-          </div>
-        `;
-      }).join("");
+      grid.innerHTML = videos
+        .map(v => {
+          const isDirectVideo = /\.(mp4|webm|ogg)(\?|$)/i.test(v.url);
+          const mediaHtml = isDirectVideo
+            ? `<video controls src="${v.url}"></video>`
+            : `<iframe src="${getYoutubeEmbed(v.url)}" allowfullscreen loading="lazy"></iframe>`;
+          return `
+            <div class="card">
+              ${mediaHtml}
+              <h3>${v.title}</h3>
+              <p>${v.desc || ""}</p>
+            </div>
+          `;
+        })
+        .join("");
     }
+
+    renderVideoAds();
   </script>
 </body>
 </html>
