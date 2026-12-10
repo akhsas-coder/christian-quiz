@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة التحكم الاحترافية — نور المعرفة</title>
+  <title>لوحة التحكم — نور المعرفة للتواصل السهل</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -12,8 +12,6 @@
       --primary: #1e3a8a;
       --primary-hover: #172554;
       --primary-soft: #eff6ff;
-      --accent: #b45309;
-      --accent-soft: #fef3c7;
       --success: #15803d;
       --success-soft: #dcfce7;
       --danger: #b91c1c;
@@ -364,7 +362,7 @@
         <span>نور المعرفة — الإدارة</span>
       </div>
       <nav>
-        <a href="index.html">الاختبارات</a>
+        <a href="index.html">التواصل السهل</a>
         <a href="videos.html">الفيديوهات</a>
         <a href="admin.html" class="active">لوحة التحكم</a>
       </nav>
@@ -374,7 +372,7 @@
   <main class="container">
     <section id="lock-box" class="card" style="max-width: 440px; margin: 40px auto;">
       <h2>دخول لوحة التحكم</h2>
-      <p style="color: var(--muted); margin-top: 0;">أدخل كلمة المرور للتحكم الكامل في الاختبارات، الأسئلة، الفيديوهات، والإعلانات.</p>
+      <p style="color: var(--muted); margin-top: 0;">أدخل كلمة المرور للتحكم الكامل في قنوات التواصل والرسائل والفيديوهات والإعلانات.</p>
       <input id="pass-input" type="password" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter') unlockPanel()" />
       <div id="pass-error" class="error-msg hidden">كلمة المرور غير صحيحة.</div>
       <button class="primary" style="width:100%;" onclick="unlockPanel()">دخول</button>
@@ -383,8 +381,8 @@
     <div id="admin-panel" class="hidden">
       <div class="top-bar">
         <div>
-          <h1 style="margin:0; font-size:1.45rem; color:var(--primary);">مركز التحكم الكامل</h1>
-          <span style="color:var(--muted); font-size:0.9rem;">إدارة المحتوى والاختبارات والإعلانات بمرونة كاملة</span>
+          <h1 style="margin:0; font-size:1.45rem; color:var(--primary);">مركز التحكم — التواصل السهل</h1>
+          <span style="color:var(--muted); font-size:0.9rem;">إدارة قنوات التواصل والرسائل والفيديوهات والإعلانات</span>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="secondary" onclick="exportAllData()">نسخة احتياطية (JSON)</button>
@@ -394,12 +392,12 @@
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-label">عدد الاختبارات المخصصة</div>
-          <div class="stat-num" id="stat-quizzes">0</div>
+          <div class="stat-label">قنوات التواصل</div>
+          <div class="stat-num" id="stat-channels">0</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">إجمالي الأسئلة</div>
-          <div class="stat-num" id="stat-questions">0</div>
+          <div class="stat-label">الرسائل الواردة</div>
+          <div class="stat-num" id="stat-messages">0</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">عدد الفيديوهات</div>
@@ -412,130 +410,61 @@
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" data-tab="quizzes" onclick="switchTab('quizzes', this)">الاختبارات والأسئلة</button>
+        <button class="tab-btn active" data-tab="contact" onclick="switchTab('contact', this)">قنوات التواصل والرسائل</button>
         <button class="tab-btn" data-tab="ads" onclick="switchTab('ads', this)">الإعلانات (Google Ads وغيرها)</button>
         <button class="tab-btn" data-tab="videos" onclick="switchTab('videos', this)">إدارة الفيديوهات</button>
       </div>
 
-      <div id="tab-quizzes" class="tab-content">
+      <!-- 1. قنوات التواصل والرسائل -->
+      <div id="tab-contact" class="tab-content">
         <section class="card">
-          <h2 id="quiz-form-title">إضافة اختبار جديد</h2>
-          <input type="hidden" id="edit-quiz-id" />
+          <h2 id="ch-form-title">إضافة / تعديل قناة تواصل سريعة</h2>
+          <input type="hidden" id="edit-ch-id" />
           <div class="grid-2">
             <div>
-              <label>اسم الاختبار</label>
-              <input id="quiz-title" type="text" placeholder="مثال: اختبار شخصيات العهد الجديد" />
+              <label>اسم القناة</label>
+              <input id="ch-title" type="text" placeholder="مثال: واتساب أو تيليغرام أو اتصال" />
             </div>
             <div>
-              <label>القسم / التصنيف</label>
-              <input id="quiz-cat" type="text" list="cat-suggestions" placeholder="مثال: العهد الجديد" />
-              <datalist id="cat-suggestions">
-                <option value="العهد القديم"></option>
-                <option value="العهد الجديد"></option>
-                <option value="تاريخ الكنيسة"></option>
-                <option value="عقيدة وطقوس"></option>
-              </datalist>
+              <label>نص الزر</label>
+              <input id="ch-btn" type="text" placeholder="مثال: تواصل الآن" />
             </div>
             <div>
-              <label>عدد الأسئلة المعروضة في الجلسة (0 = كل الأسئلة)</label>
-              <input id="quiz-limit" type="number" min="0" value="0" />
+              <label>الرابط (https://... أو tel:... أو mailto:...)</label>
+              <input id="ch-url" type="text" placeholder="https://wa.me/212600000000" />
             </div>
             <div>
-              <label>مؤقت السؤال الافتراضي (بالثواني)</label>
-              <input id="quiz-time" type="number" min="10" max="180" value="30" />
+              <label>وصف مختصر</label>
+              <input id="ch-sub" type="text" placeholder="مثال: رد سريع خلال ساعات العمل" />
             </div>
           </div>
-          <label>وصف مختصر للاختبار</label>
-          <input id="quiz-desc" type="text" placeholder="وصف قصير يظهر للطلاب أو الزوار" />
+          <label class="check-row">
+            <input id="ch-active" type="checkbox" style="width:auto; margin:0;" checked />
+            <span>تفعيل القناة في الصفحة الرئيسية</span>
+          </label>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="primary" onclick="saveQuiz()">حفظ الاختبار</button>
-            <button class="secondary" onclick="resetQuizForm()">إلغاء / جديد</button>
+            <button class="primary" onclick="saveChannel()">حفظ القناة</button>
+            <button class="secondary" onclick="resetChannelForm()">إلغاء / جديد</button>
           </div>
-          <div id="quizzes-list"></div>
+          <div id="channels-list"></div>
         </section>
 
         <section class="card">
-          <h2 id="q-form-title">إضافة سؤال جديد (3 أو 4 خيارات)</h2>
-          <input type="hidden" id="edit-q-id" />
-
-          <div class="grid-2">
-            <div>
-              <label>تابع للاختبار</label>
-              <select id="q-quiz-select"></select>
-            </div>
-            <div>
-              <label>القسم</label>
-              <select id="q-cat">
-                <option value="العهد القديم">العهد القديم</option>
-                <option value="العهد الجديد">العهد الجديد</option>
-                <option value="تاريخ الكنيسة">تاريخ الكنيسة</option>
-                <option value="عقيدة وطقوس">عقيدة وطقوس</option>
-              </select>
-            </div>
-            <div>
-              <label>عدد الخيارات في هذا السؤال</label>
-              <select id="q-opt-count" onchange="toggleFourthOption()">
-                <option value="4" selected>4 خيارات</option>
-                <option value="3">3 خيارات فقط</option>
-              </select>
-            </div>
-            <div>
-              <label>الإجابة الصحيحة</label>
-              <select id="q-correct">
-                <option value="0">الخيار 1</option>
-                <option value="1">الخيار 2</option>
-                <option value="2">الخيار 3</option>
-                <option value="3" id="correct-opt-3">الخيار 4</option>
-              </select>
-            </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h2 style="margin:0;">سجل الرسائل الواردة</h2>
+            <button class="danger" onclick="clearMessages()">مسح كل الرسائل</button>
           </div>
-
-          <label>نص السؤال</label>
-          <input id="q-title" type="text" placeholder="اكتب نص السؤال بوضوح" />
-
-          <div class="grid-2">
-            <div>
-              <label>الخيار 1</label>
-              <input id="opt-0" type="text" placeholder="الخيار الأول" />
-            </div>
-            <div>
-              <label>الخيار 2</label>
-              <input id="opt-1" type="text" placeholder="الخيار الثاني" />
-            </div>
-            <div>
-              <label>الخيار 3</label>
-              <input id="opt-2" type="text" placeholder="الخيار الثالث" />
-            </div>
-            <div id="opt-3-wrap">
-              <label>الخيار 4 (اختياري إذا اخترت 3 خيارات)</label>
-              <input id="opt-3" type="text" placeholder="الخيار الرابع" />
-            </div>
-          </div>
-
-          <label>شرح مختصر للإجابة (يظهر بعد الإجابة)</label>
-          <input id="q-exp" type="text" placeholder="مثال: ورد ذلك في إنجيل متى..." />
-
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="primary" onclick="saveQuestion()">حفظ السؤال</button>
-            <button class="secondary" onclick="resetQuestionForm()">إفراغ الحقول</button>
-          </div>
-
-          <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <h3 style="margin:0;">الأسئلة الحالية</h3>
-            <select id="filter-q-quiz" style="width:auto; min-width:200px; margin:0;" onchange="renderQuestionsAdmin()">
-              <option value="ALL">عرض كل الأسئلة</option>
-            </select>
-          </div>
-          <div id="questions-list"></div>
+          <div id="messages-list"></div>
         </section>
       </div>
 
+      <!-- 2. الإعلانات -->
       <div id="tab-ads" class="tab-content hidden">
         <section class="card">
           <h2>إعدادات Google Ads / AdSense</h2>
           <p style="color:var(--muted); margin-top:0;">أدخل كود السكريبت العام الخاص بحساب Google AdSense وأكواد الوحدات الإعلانية للأعلى والأسفل.</p>
 
-          <label>كود السكريبت الرئيسي لـ Google AdSense (يوضع في الرأس/الصفحة)</label>
+          <label>كود السكريبت الرئيسي لـ Google AdSense</label>
           <textarea id="gads-script" rows="3" placeholder='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX" crossorigin="anonymous"></script>'></textarea>
 
           <div class="grid-2">
@@ -562,8 +491,8 @@
 
           <div class="grid-2">
             <div>
-              <label>عنوان الإعلان (للتنظيم الداخلي)</label>
-              <input id="other-ad-title" type="text" placeholder="مثال: إعلان دورة كتابية أو شبكة إعلانية" />
+              <label>عنوان الإعلان</label>
+              <input id="other-ad-title" type="text" placeholder="مثال: بنر ترويجي أو شبكة إعلانية" />
             </div>
             <div>
               <label>مكان الظهور</label>
@@ -602,6 +531,7 @@
         </section>
       </div>
 
+      <!-- 3. إدارة الفيديوهات -->
       <div id="tab-videos" class="tab-content hidden">
         <section class="card">
           <h2 id="v-form-title">إضافة فيديو جديد</h2>
@@ -609,7 +539,7 @@
           <div class="grid-2">
             <div>
               <label>عنوان الفيديو</label>
-              <input id="v-title" type="text" placeholder="عنوان الدرس أو التأمل" />
+              <input id="v-title" type="text" placeholder="عنوان الشرح أو الرسالة المرئية" />
             </div>
             <div>
               <label>رابط يوتيوب أو ملف فيديو مباشر (.mp4)</label>
@@ -620,7 +550,7 @@
           <input id="v-desc" type="text" placeholder="نبذة عن محتوى الفيديو" />
           <label class="check-row">
             <input id="v-active" type="checkbox" style="width:auto; margin:0;" checked />
-            <span>إظهار الفيديو في صفحة مكتبة الفيديو</span>
+            <span>إظهار الفيديو في صفحة الفيديوهات</span>
           </label>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="primary" onclick="saveVideo()">حفظ الفيديو</button>
@@ -638,36 +568,14 @@
     const ADMIN_PASS = "1234";
     const SESSION_KEY = "cq_admin_auth";
 
-    const DEFAULT_QUIZZES = [
-      { id: "general", title: "الاختبار العام الشامل", category: "الكل", limit: 0, time: 30, desc: "أسئلة متنوعة من مختلف الأقسام" },
-      { id: "ot", title: "اختبار العهد القديم", category: "العهد القديم", limit: 0, time: 30, desc: "شخصيات وأحداث العهد القديم" },
-      { id: "nt", title: "اختبار العهد الجديد", category: "العهد الجديد", limit: 0, time: 30, desc: "الأناجيل والرسل وأعمال الرسل" }
-    ];
-
-    const DEFAULT_QUESTIONS = [
-      {
-        id: 1, quizId: "nt", category: "العهد الجديد", optCount: 4,
-        question: "في أي مدينة وُلد السيد المسيح بحسب الإنجيل؟",
-        options: ["الناصرة", "بيت لحم", "أورشليم", "أريحا"],
-        answer: 1,
-        explanation: "وُلد في بيت لحم اليهودية كما ورد في إنجيل متى ولوقا."
-      },
-      {
-        id: 2, quizId: "ot", category: "العهد القديم", optCount: 3,
-        question: "من هو النبي الذي قاد الشعب عبر البحر الأحمر؟",
-        options: ["إيليا", "موسى", "يشوع"],
-        answer: 1,
-        explanation: "قاد موسى الشعب في سفر الخروج."
-      }
+    const DEFAULT_CHANNELS = [
+      { id: "whatsapp", title: "واتساب مباشر", subtitle: "رد سريع ومباشر عبر المحادثة الفورية", url: "https://wa.me/", btnText: "مراسلة عبر واتساب", active: true },
+      { id: "phone", title: "اتصال هاتفي", subtitle: "تواصل صوتي مباشر خلال أوقات التوفر", url: "tel:+212600000000", btnText: "إجراء اتصال", active: true },
+      { id: "email", title: "البريد الإلكتروني", subtitle: "للرسائل الرسمية والملفات والاستفسارات", url: "mailto:contact@example.com", btnText: "إرسال بريد", active: true }
     ];
 
     const DEFAULT_VIDEOS = [
-      {
-        title: "مقدمة في قراءة الكتاب المقدس",
-        desc: "إرشادات عملية لفهم السياق التاريخي والروحي للنصوص.",
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        active: true
-      }
+      { title: "دليل التواصل السريع", desc: "شرح مبسط لكيفية استخدام قنوات التواصل وإرسال الرسائل بسرعة.", url: "https://www.youtube.com/embed/dQw4w9WgXcQ", active: true }
     ];
 
     function showToast(msg) {
@@ -688,8 +596,8 @@
     }
 
     function ensureDefaults() {
-      if (!localStorage.getItem("cq_quizzes")) saveData("cq_quizzes", DEFAULT_QUIZZES);
-      if (!localStorage.getItem("cq_questions")) saveData("cq_questions", DEFAULT_QUESTIONS);
+      if (!localStorage.getItem("cq_channels")) saveData("cq_channels", DEFAULT_CHANNELS);
+      if (!localStorage.getItem("cq_messages")) saveData("cq_messages", []);
       if (!localStorage.getItem("cq_videos")) saveData("cq_videos", DEFAULT_VIDEOS);
       if (!localStorage.getItem("cq_google_ads")) saveData("cq_google_ads", { enabled: false, script: "", top: "", bottom: "" });
       if (!localStorage.getItem("cq_other_ads")) saveData("cq_other_ads", []);
@@ -727,217 +635,120 @@
       document.getElementById("tab-" + name).classList.remove("hidden");
     }
 
-    function toggleFourthOption() {
-      const count = parseInt(document.getElementById("q-opt-count").value, 10);
-      const wrap = document.getElementById("opt-3-wrap");
-      const opt3Select = document.getElementById("correct-opt-3");
-      const qCorrect = document.getElementById("q-correct");
-      if (count === 3) {
-        wrap.classList.add("hidden");
-        opt3Select.classList.add("hidden");
-        if (parseInt(qCorrect.value, 10) === 3) qCorrect.value = "0";
-      } else {
-        wrap.classList.remove("hidden");
-        opt3Select.classList.remove("hidden");
-      }
-    }
-
-    function populateQuizSelects() {
-      const quizzes = loadData("cq_quizzes", []);
-      const qSelect = document.getElementById("q-quiz-select");
-      const filterSelect = document.getElementById("filter-q-quiz");
-      const currentFilter = filterSelect.value || "ALL";
-
-      qSelect.innerHTML = quizzes.map(qz => `<option value="${qz.id}">${qz.title}</option>`).join("");
-      filterSelect.innerHTML = `<option value="ALL">عرض كل الأسئلة</option>` +
-        quizzes.map(qz => `<option value="${qz.id}">${qz.title}</option>`).join("");
-      filterSelect.value = currentFilter;
-    }
-
-    function saveQuiz() {
-      const title = document.getElementById("quiz-title").value.trim();
-      if (!title) return alert("يرجى إدخال اسم الاختبار.");
-      const editId = document.getElementById("edit-quiz-id").value;
-      const quizzes = loadData("cq_quizzes", []);
+    function saveChannel() {
+      const title = document.getElementById("ch-title").value.trim();
+      const url = document.getElementById("ch-url").value.trim();
+      if (!title || !url) return alert("يرجى إدخال اسم القناة والرابط.");
+      const editId = document.getElementById("edit-ch-id").value;
+      const list = loadData("cq_channels", []);
       const payload = {
-        id: editId || ("quiz_" + Date.now()),
+        id: editId || ("ch_" + Date.now()),
         title,
-        category: document.getElementById("quiz-cat").value.trim() || "الكل",
-        limit: parseInt(document.getElementById("quiz-limit").value, 10) || 0,
-        time: parseInt(document.getElementById("quiz-time").value, 10) || 30,
-        desc: document.getElementById("quiz-desc").value.trim()
+        btnText: document.getElementById("ch-btn").value.trim() || "تواصل الآن",
+        url,
+        subtitle: document.getElementById("ch-sub").value.trim(),
+        active: document.getElementById("ch-active").checked
       };
-
       if (editId) {
-        const idx = quizzes.findIndex(x => x.id === editId);
-        if (idx > -1) quizzes[idx] = payload;
-      } else {
-        quizzes.push(payload);
-      }
-
-      saveData("cq_quizzes", quizzes);
-      resetQuizForm();
-      refreshAll();
-      showToast("تم حفظ بيانات الاختبار");
-    }
-
-    function editQuiz(id) {
-      const quizzes = loadData("cq_quizzes", []);
-      const qz = quizzes.find(x => x.id === id);
-      if (!qz) return;
-      document.getElementById("edit-quiz-id").value = qz.id;
-      document.getElementById("quiz-title").value = qz.title;
-      document.getElementById("quiz-cat").value = qz.category;
-      document.getElementById("quiz-limit").value = qz.limit || 0;
-      document.getElementById("quiz-time").value = qz.time || 30;
-      document.getElementById("quiz-desc").value = qz.desc || "";
-      document.getElementById("quiz-form-title").textContent = "تعديل الاختبار";
-    }
-
-    function resetQuizForm() {
-      document.getElementById("edit-quiz-id").value = "";
-      document.getElementById("quiz-title").value = "";
-      document.getElementById("quiz-cat").value = "";
-      document.getElementById("quiz-limit").value = "0";
-      document.getElementById("quiz-time").value = "30";
-      document.getElementById("quiz-desc").value = "";
-      document.getElementById("quiz-form-title").textContent = "إضافة اختبار جديد";
-    }
-
-    function deleteQuiz(id) {
-      if (!confirm("هل تريد حذف هذا الاختبار؟")) return;
-      const quizzes = loadData("cq_quizzes", []).filter(x => x.id !== id);
-      saveData("cq_quizzes", quizzes);
-      refreshAll();
-      showToast("تم حذف الاختبار");
-    }
-
-    function renderQuizzesAdmin() {
-      const quizzes = loadData("cq_quizzes", []);
-      const questions = loadData("cq_questions", []);
-      document.getElementById("quizzes-list").innerHTML = quizzes.map(qz => {
-        const count = questions.filter(q => q.quizId === qz.id).length;
-        return `
-          <div class="item-card">
-            <div class="item-meta">
-              <div><strong>${qz.title}</strong> <span class="badge">${qz.category}</span> <span class="badge">${count} سؤال</span></div>
-              <div style="color:var(--muted); font-size:0.9rem; margin-top:4px;">
-                ${qz.desc || ""} — المؤقت: ${qz.time || 30}ث ${qz.limit ? `— يعرض ${qz.limit} أسئلة` : "— يعرض الكل"}
-              </div>
-            </div>
-            <div class="item-actions">
-              <button class="secondary" onclick="editQuiz('${qz.id}')">تعديل</button>
-              <button class="danger" onclick="deleteQuiz('${qz.id}')">حذف</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function saveQuestion() {
-      const question = document.getElementById("q-title").value.trim();
-      const optCount = parseInt(document.getElementById("q-opt-count").value, 10);
-      const options = [];
-      for (let i = 0; i < optCount; i++) {
-        const val = document.getElementById("opt-" + i).value.trim();
-        if (!val) return alert(`يرجى إدخال الخيار رقم ${i + 1}.`);
-        options.push(val);
-      }
-      if (!question) return alert("يرجى إدخال نص السؤال.");
-
-      const answer = Math.min(parseInt(document.getElementById("q-correct").value, 10), optCount - 1);
-      const editId = document.getElementById("edit-q-id").value;
-      const list = loadData("cq_questions", []);
-      const payload = {
-        id: editId ? Number(editId) : Date.now(),
-        quizId: document.getElementById("q-quiz-select").value,
-        category: document.getElementById("q-cat").value,
-        optCount,
-        question,
-        options,
-        answer,
-        explanation: document.getElementById("q-exp").value.trim()
-      };
-
-      if (editId) {
-        const idx = list.findIndex(q => String(q.id) === String(editId));
+        const idx = list.findIndex(x => x.id === editId);
         if (idx > -1) list[idx] = payload;
       } else {
         list.push(payload);
       }
-
-      saveData("cq_questions", list);
-      resetQuestionForm();
-      refreshAll();
-      showToast("تم حفظ السؤال");
+      saveData("cq_channels", list);
+      resetChannelForm();
+      renderChannelsAdmin();
+      updateStats();
+      showToast("تم حفظ قناة التواصل");
     }
 
-    function editQuestion(id) {
-      const q = loadData("cq_questions", []).find(x => String(x.id) === String(id));
-      if (!q) return;
-      document.getElementById("edit-q-id").value = q.id;
-      document.getElementById("q-quiz-select").value = q.quizId || "general";
-      document.getElementById("q-cat").value = q.category || "العهد الجديد";
-      const count = q.optCount || q.options.length || 4;
-      document.getElementById("q-opt-count").value = String(count);
-      toggleFourthOption();
-      document.getElementById("q-title").value = q.question;
-      document.getElementById("opt-0").value = q.options[0] || "";
-      document.getElementById("opt-1").value = q.options[1] || "";
-      document.getElementById("opt-2").value = q.options[2] || "";
-      document.getElementById("opt-3").value = q.options[3] || "";
-      document.getElementById("q-correct").value = String(q.answer || 0);
-      document.getElementById("q-exp").value = q.explanation || "";
-      document.getElementById("q-form-title").textContent = "تعديل السؤال";
+    function editChannel(id) {
+      const ch = loadData("cq_channels", []).find(x => x.id === id);
+      if (!ch) return;
+      document.getElementById("edit-ch-id").value = ch.id;
+      document.getElementById("ch-title").value = ch.title;
+      document.getElementById("ch-btn").value = ch.btnText || "";
+      document.getElementById("ch-url").value = ch.url;
+      document.getElementById("ch-sub").value = ch.subtitle || "";
+      document.getElementById("ch-active").checked = ch.active !== false;
+      document.getElementById("ch-form-title").textContent = "تعديل قناة التواصل";
     }
 
-    function resetQuestionForm() {
-      document.getElementById("edit-q-id").value = "";
-      document.getElementById("q-title").value = "";
-      document.getElementById("opt-0").value = "";
-      document.getElementById("opt-1").value = "";
-      document.getElementById("opt-2").value = "";
-      document.getElementById("opt-3").value = "";
-      document.getElementById("q-exp").value = "";
-      document.getElementById("q-opt-count").value = "4";
-      document.getElementById("q-correct").value = "0";
-      toggleFourthOption();
-      document.getElementById("q-form-title").textContent = "إضافة سؤال جديد (3 أو 4 خيارات)";
+    function resetChannelForm() {
+      document.getElementById("edit-ch-id").value = "";
+      document.getElementById("ch-title").value = "";
+      document.getElementById("ch-btn").value = "";
+      document.getElementById("ch-url").value = "";
+      document.getElementById("ch-sub").value = "";
+      document.getElementById("ch-active").checked = true;
+      document.getElementById("ch-form-title").textContent = "إضافة / تعديل قناة تواصل سريعة";
     }
 
-    function deleteQuestion(id) {
-      const list = loadData("cq_questions", []).filter(q => String(q.id) !== String(id));
-      saveData("cq_questions", list);
-      refreshAll();
-      showToast("تم حذف السؤال");
+    function deleteChannel(id) {
+      const list = loadData("cq_channels", []).filter(x => x.id !== id);
+      saveData("cq_channels", list);
+      renderChannelsAdmin();
+      updateStats();
+      showToast("تم حذف القناة");
     }
 
-    function renderQuestionsAdmin() {
-      const quizzes = loadData("cq_quizzes", []);
-      const quizMap = Object.fromEntries(quizzes.map(x => [x.id, x.title]));
-      const filterVal = document.getElementById("filter-q-quiz").value;
-      const list = loadData("cq_questions", []).filter(q => filterVal === "ALL" || q.quizId === filterVal);
-
-      document.getElementById("questions-list").innerHTML = list.length
-        ? list.map(q => `
+    function renderChannelsAdmin() {
+      const list = loadData("cq_channels", []);
+      document.getElementById("channels-list").innerHTML = list.length
+        ? list.map(ch => `
             <div class="item-card">
               <div class="item-meta">
                 <div>
-                  <strong>${q.question}</strong>
-                  <span class="badge">${quizMap[q.quizId] || "عام"}</span>
-                  <span class="badge">${q.options.length} خيارات</span>
+                  <strong>${ch.title}</strong>
+                  <span class="badge ${ch.active === false ? "off" : "ok"}">${ch.active === false ? "متوقفة" : "مفعلة"}</span>
                 </div>
-                <div style="color:var(--muted); font-size:0.9rem; margin-top:4px;">
-                  الخيارات: ${q.options.join(" | ")} — <strong>الصحيحة: ${q.options[q.answer] || ""}</strong>
-                </div>
+                <div style="color:var(--muted); font-size:0.88rem; margin-top:4px; word-break:break-all;">${ch.url}</div>
               </div>
               <div class="item-actions">
-                <button class="secondary" onclick="editQuestion('${q.id}')">تعديل</button>
-                <button class="danger" onclick="deleteQuestion('${q.id}')">حذف</button>
+                <button class="secondary" onclick="editChannel('${ch.id}')">تعديل</button>
+                <button class="danger" onclick="deleteChannel('${ch.id}')">حذف</button>
               </div>
             </div>
           `).join("")
-        : `<p style="color:var(--muted); margin-top:12px;">لا توجد أسئلة مطابقة لهذا الاختيار حالياً.</p>`;
+        : `<p style="color:var(--muted); margin-top:12px;">لا توجد قنوات تواصل مسجلة.</p>`;
+    }
+
+    function renderMessagesAdmin() {
+      const msgs = loadData("cq_messages", []);
+      document.getElementById("messages-list").innerHTML = msgs.length
+        ? msgs.map(m => `
+            <div class="item-card">
+              <div class="item-meta">
+                <div>
+                  <strong>${m.name}</strong>
+                  <span class="badge">${m.topic || "رسالة"}</span>
+                  <span style="color:var(--muted); font-size:0.84rem;">${m.date || ""}</span>
+                </div>
+                <div style="color:var(--primary); font-size:0.9rem; margin-top:4px;">وسيلة الرد: ${m.contact}</div>
+                <div style="margin-top:6px;">${m.body}</div>
+              </div>
+              <div class="item-actions">
+                <button class="danger" onclick="deleteMessage('${m.id}')">حذف</button>
+              </div>
+            </div>
+          `).join("")
+        : `<p style="color:var(--muted); margin-top:12px;">لا توجد رسائل واردة حالياً.</p>`;
+    }
+
+    function deleteMessage(id) {
+      const msgs = loadData("cq_messages", []).filter(m => String(m.id) !== String(id));
+      saveData("cq_messages", msgs);
+      renderMessagesAdmin();
+      updateStats();
+      showToast("تم حذف الرسالة");
+    }
+
+    function clearMessages() {
+      if (!confirm("هل تريد مسح جميع الرسائل الواردة؟")) return;
+      saveData("cq_messages", []);
+      renderMessagesAdmin();
+      updateStats();
+      showToast("تم مسح جميع الرسائل");
     }
 
     function loadGoogleAdsForm() {
@@ -1117,8 +928,8 @@
 
     function exportAllData() {
       const backup = {
-        quizzes: loadData("cq_quizzes", []),
-        questions: loadData("cq_questions", []),
+        channels: loadData("cq_channels", []),
+        messages: loadData("cq_messages", []),
         videos: loadData("cq_videos", []),
         googleAds: loadData("cq_google_ads", {}),
         otherAds: loadData("cq_other_ads", [])
@@ -1127,21 +938,21 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "nour-al-maarefa-backup.json";
+      a.download = "easy-contact-backup.json";
       a.click();
       URL.revokeObjectURL(url);
       showToast("تم تحميل نسخة احتياطية");
     }
 
     function updateStats() {
-      const quizzes = loadData("cq_quizzes", []);
-      const questions = loadData("cq_questions", []);
+      const channels = loadData("cq_channels", []);
+      const messages = loadData("cq_messages", []);
       const videos = loadData("cq_videos", []);
       const gAds = loadData("cq_google_ads", { enabled: false });
       const otherAds = loadData("cq_other_ads", []).filter(x => x.enabled);
 
-      document.getElementById("stat-quizzes").textContent = quizzes.length;
-      document.getElementById("stat-questions").textContent = questions.length;
+      document.getElementById("stat-channels").textContent = channels.length;
+      document.getElementById("stat-messages").textContent = messages.length;
       document.getElementById("stat-videos").textContent = videos.length;
 
       const activeParts = [];
@@ -1152,9 +963,8 @@
 
     function refreshAll() {
       ensureDefaults();
-      populateQuizSelects();
-      renderQuizzesAdmin();
-      renderQuestionsAdmin();
+      renderChannelsAdmin();
+      renderMessagesAdmin();
       loadGoogleAdsForm();
       renderOtherAds();
       renderVideosAdmin();
