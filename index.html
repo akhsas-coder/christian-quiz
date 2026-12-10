@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نور المعرفة — منصة الاختبارات المسيحية</title>
+  <title>نور المعرفة — التواصل السهل</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -11,15 +11,14 @@
       --surface-soft: #f8fafc;
       --primary: #1e3a8a;
       --primary-hover: #172554;
+      --primary-soft: #eff6ff;
       --accent: #b45309;
       --accent-soft: #fef3c7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
       --text: #0f172a;
       --muted: #475569;
       --border: #dbe3ee;
-      --success: #15803d;
-      --success-bg: #dcfce7;
-      --danger: #b91c1c;
-      --danger-bg: #fee2e2;
       --shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
     }
 
@@ -50,7 +49,7 @@
     }
 
     .header-inner {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -110,9 +109,9 @@
     }
 
     .container {
-      max-width: 900px;
+      max-width: 920px;
       margin: 26px auto;
-      padding: 0 16px 40px;
+      padding: 0 16px 44px;
     }
 
     .hero {
@@ -142,8 +141,8 @@
 
     .hero p {
       margin: 0;
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 650px;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 680px;
     }
 
     .card {
@@ -155,31 +154,81 @@
       box-shadow: var(--shadow);
     }
 
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-      align-items: end;
+    h2 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1.25rem;
     }
 
-    .field label {
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .channel-card {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .channel-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .channel-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .btn-link {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: 0.2s ease;
+    }
+
+    .btn-link:hover {
+      background: var(--primary-hover);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    label {
       display: block;
       font-weight: 700;
       font-size: 0.92rem;
       margin-bottom: 6px;
-      color: var(--text);
     }
 
-    select, button {
+    input, select, textarea, button {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
       font-size: 1rem;
       background: var(--surface-soft);
       color: var(--text);
-      cursor: pointer;
     }
 
     button.primary {
@@ -187,6 +236,7 @@
       color: #fff;
       border: none;
       font-weight: 700;
+      cursor: pointer;
       transition: 0.2s ease;
     }
 
@@ -194,79 +244,14 @@
       background: var(--primary-hover);
     }
 
-    .quiz-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      background: #eff6ff;
-      color: var(--primary);
-    }
-
-    .pill.timer {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), #3b82f6);
-      transition: width 0.3s ease;
-    }
-
-    .option-btn {
-      text-align: right;
-      margin: 10px 0;
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-soft);
-      font-weight: 600;
-      transition: 0.18s ease;
-    }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #eff6ff;
-    }
-
-    .option-btn.correct {
+    .notice-ok {
       background: var(--success-bg);
-      border-color: var(--success);
-      color: #14532d;
-    }
-
-    .option-btn.wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger);
-      color: #7f1d1d;
-    }
-
-    .feedback {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: #f1f5f9;
-      border-right: 4px solid var(--primary);
+      color: var(--success);
+      border: 1px solid #86efac;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
 
     .ad-box {
@@ -288,11 +273,6 @@
       border-radius: 12px;
     }
 
-    .review-item {
-      border-bottom: 1px solid var(--border);
-      padding: 12px 0;
-    }
-
     .hidden {
       display: none;
     }
@@ -303,10 +283,10 @@
     <div class="header-inner">
       <div class="brand">
         <span class="brand-mark">✦</span>
-        <span>نور المعرفة</span>
+        <span>نور المعرفة — التواصل السهل</span>
       </div>
       <nav>
-        <a href="index.html" class="active">الاختبارات</a>
+        <a href="index.html" class="active">التواصل السهل</a>
         <a href="videos.html">الفيديوهات</a>
         <a href="admin.html">لوحة التحكم</a>
       </nav>
@@ -315,105 +295,80 @@
 
   <main class="container">
     <section class="hero">
-      <div class="hero-tag">منصة تفاعلية للأسئلة والمراجعة</div>
-      <h1>اختبر معرفتك الكتابية والتاريخية</h1>
-      <p>اختر الاختبار أو القسم المناسب، أجب ضمن الوقت المحدد، وراجع الإجابات مع الشرح الفوري لكل سؤال.</p>
+      <div class="hero-tag">تواصل مباشر وسريع</div>
+      <h1>مرحباً بك في منصة التواصل السهل</h1>
+      <p>اختر وسيلة التواصل المناسبة للوصول الفوري، أو أرسل رسالتك أو طلبك مباشرة عبر النموذج السريع.</p>
     </section>
 
     <div id="ad-top" class="ad-box hidden"></div>
 
-    <section id="setup-box" class="card">
-      <h2 style="margin: 0 0 6px;">إعداد الاختبار</h2>
-      <p id="quiz-desc-text" style="margin: 0; color: var(--muted);">اختر الاختبار أو القسم ومدة الإجابة لكل سؤال ثم ابدأ.</p>
-
-      <div class="controls-grid">
-        <div class="field">
-          <label for="quiz-select">الاختبار</label>
-          <select id="quiz-select" onchange="onQuizChange()"></select>
-        </div>
-
-        <div class="field">
-          <label for="category-select">القسم</label>
-          <select id="category-select">
-            <option value="الكل">جميع الأقسام</option>
-            <option value="العهد القديم">العهد القديم</option>
-            <option value="العهد الجديد">العهد الجديد</option>
-            <option value="تاريخ الكنيسة">تاريخ الكنيسة</option>
-            <option value="عقيدة وطقوس">عقيدة وطقوس</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="time-select">مؤقت السؤال</label>
-          <select id="time-select">
-            <option value="20">20 ثانية</option>
-            <option value="30" selected>30 ثانية</option>
-            <option value="45">45 ثانية</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <button class="primary" onclick="startQuiz()">ابدأ الاختبار الآن</button>
-        </div>
-      </div>
+    <section class="card">
+      <h2>قنوات التواصل السريعة</h2>
+      <p style="margin:0; color:var(--muted);">يمكنك فتح أي قناة متاحة بنقرة واحدة أو تعديلها وإضافة قنوات جديدة من لوحة التحكم.</p>
+      <div id="channels-grid" class="channels-grid"></div>
     </section>
 
-    <section id="quiz-box" class="card hidden">
-      <div class="quiz-meta">
-        <span class="pill" id="q-progress">السؤال 1</span>
-        <span class="pill timer" id="q-timer">30ث</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
-      <h2 id="q-text" style="margin: 0 0 12px;"></h2>
-      <div id="options-box"></div>
-      <div id="feedback-box" class="feedback hidden"></div>
-      <div style="margin-top: 16px; max-width: 240px;">
-        <button id="next-btn" class="primary hidden" onclick="nextQuestion()">السؤال التالي</button>
-      </div>
-    </section>
+    <section class="card">
+      <h2>إرسال رسالة أو طلب تواصل سريع</h2>
+      <p style="margin:0 0 14px; color:var(--muted);">اكتب بياناتك ورسالتك وسيتم حفظها في سجل الرسائل داخل لوحة التحكم.</p>
 
-    <section id="result-box" class="card hidden">
-      <h2 style="margin: 0 0 8px;">ملخص النتيجة والمراجعة</h2>
-      <p id="score-text" style="font-size: 1.2rem; font-weight: 800; color: var(--primary);"></p>
-      <div id="review-list"></div>
-      <div style="margin-top: 18px; max-width: 240px;">
-        <button class="primary" onclick="location.reload()">اختبار جديد</button>
-      </div>
+      <div id="sent-banner" class="notice-ok hidden">تم إرسال رسالتك وحفظها بنجاح. شكراً لتواصلك معنا.</div>
+
+      <form onsubmit="submitMessage(event)">
+        <div class="grid-2">
+          <div>
+            <label for="msg-name">الاسم الكامل</label>
+            <input id="msg-name" type="text" required placeholder="اكتب اسمك" />
+          </div>
+          <div>
+            <label for="msg-contact">وسيلة الرد (هاتف / واتساب / بريد)</label>
+            <input id="msg-contact" type="text" required placeholder="مثال: +212... أو بريدك الإلكتروني" />
+          </div>
+        </div>
+
+        <label for="msg-topic">نوع التواصل</label>
+        <select id="msg-topic">
+          <option value="استفسار عام">استفسار عام</option>
+          <option value="طلب مساعدة أو دعم">طلب مساعدة أو دعم</option>
+          <option value="مقترح أو تعاون">مقترح أو تعاون</option>
+          <option value="إعلان أو شراكة">إعلان أو شراكة</option>
+        </select>
+
+        <label for="msg-body">نص الرسالة</label>
+        <textarea id="msg-body" rows="4" required placeholder="اكتب رسالتك بوضوح..."></textarea>
+
+        <button class="primary" type="submit">إرسال الرسالة الآن</button>
+      </form>
     </section>
 
     <div id="ad-bottom" class="ad-box hidden"></div>
   </main>
 
   <script>
-    const DEFAULT_QUIZZES = [
-      { id: "general", title: "الاختبار العام الشامل", category: "الكل", limit: 0, time: 30, desc: "أسئلة متنوعة من مختلف الأقسام" },
-      { id: "ot", title: "اختبار العهد القديم", category: "العهد القديم", limit: 0, time: 30, desc: "شخصيات وأحداث العهد القديم" },
-      { id: "nt", title: "اختبار العهد الجديد", category: "العهد الجديد", limit: 0, time: 30, desc: "الأناجيل والرسل وأعمال الرسل" }
-    ];
-
-    const DEFAULT_QUESTIONS = [
+    const DEFAULT_CHANNELS = [
       {
-        id: 1, quizId: "nt", category: "العهد الجديد", optCount: 4,
-        question: "في أي مدينة وُلد السيد المسيح بحسب الإنجيل؟",
-        options: ["الناصرة", "بيت لحم", "أورشليم", "أريحا"],
-        answer: 1,
-        explanation: "وُلد في بيت لحم اليهودية كما ورد في إنجيل متى ولوقا."
+        id: "whatsapp",
+        title: "واتساب مباشر",
+        subtitle: "رد سريع ومباشر عبر المحادثة الفورية",
+        url: "https://wa.me/",
+        btnText: "مراسلة عبر واتساب",
+        active: true
       },
       {
-        id: 2, quizId: "ot", category: "العهد القديم", optCount: 3,
-        question: "من هو النبي الذي قاد الشعب عبر البحر الأحمر؟",
-        options: ["إيليا", "موسى", "يشوع"],
-        answer: 1,
-        explanation: "قاد موسى الشعب في سفر الخروج."
+        id: "phone",
+        title: "اتصال هاتفي",
+        subtitle: "تواصل صوتي مباشر خلال أوقات التوفر",
+        url: "tel:+212600000000",
+        btnText: "إجراء اتصال",
+        active: true
       },
       {
-        id: 3, quizId: "nt", category: "العهد الجديد", optCount: 4,
-        question: "كم كان عدد التلاميذ الاثني عشر الذين اختارهم يسوع؟",
-        options: ["10", "12", "7", "70"],
-        answer: 1,
-        explanation: "اختار يسوع اثني عشر رسولاً ليكونوا معه ويرسلهم."
+        id: "email",
+        title: "البريد الإلكتروني",
+        subtitle: "للرسائل الرسمية والملفات والاستفسارات",
+        url: "mailto:contact@example.com",
+        btnText: "إرسال بريد",
+        active: true
       }
     ];
 
@@ -423,12 +378,57 @@
       try { return JSON.parse(raw); } catch { return fallback; }
     }
 
-    function getQuizzes() {
-      return loadData("cq_quizzes", DEFAULT_QUIZZES);
+    function saveData(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
     }
 
-    function getQuestions() {
-      return loadData("cq_questions", DEFAULT_QUESTIONS);
+    function renderChannels() {
+      const channels = loadData("cq_channels", DEFAULT_CHANNELS).filter(c => c.active !== false);
+      const grid = document.getElementById("channels-grid");
+      if (!channels.length) {
+        grid.innerHTML = `<p style="color:var(--muted);">لا توجد قنوات تواصل مفعلة حالياً.</p>`;
+        return;
+      }
+      grid.innerHTML = channels
+        .map(c => {
+          const isExternal = /^https?:/i.test(c.url);
+          const targetAttr = isExternal ? `target="_blank" rel="noopener"` : "";
+          return `
+            <div class="channel-card">
+              <div>
+                <div class="channel-title">${c.title}</div>
+                <div class="channel-sub">${c.subtitle || ""}</div>
+              </div>
+              <a class="btn-link" href="${c.url}" ${targetAttr}>${c.btnText || "تواصل الآن"}</a>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function submitMessage(e) {
+      e.preventDefault();
+      const name = document.getElementById("msg-name").value.trim();
+      const contact = document.getElementById("msg-contact").value.trim();
+      const topic = document.getElementById("msg-topic").value;
+      const body = document.getElementById("msg-body").value.trim();
+      if (!name || !contact || !body) return;
+
+      const messages = loadData("cq_messages", []);
+      messages.unshift({
+        id: Date.now(),
+        name,
+        contact,
+        topic,
+        body,
+        date: new Date().toLocaleString("ar-MA")
+      });
+      saveData("cq_messages", messages);
+
+      document.getElementById("msg-name").value = "";
+      document.getElementById("msg-contact").value = "";
+      document.getElementById("msg-body").value = "";
+      document.getElementById("sent-banner").classList.remove("hidden");
     }
 
     function injectHtmlWithScripts(container, html) {
@@ -483,170 +483,7 @@
       });
     }
 
-    function populateQuizzes() {
-      const quizzes = getQuizzes();
-      const select = document.getElementById("quiz-select");
-      select.innerHTML = quizzes.map(qz => `<option value="${qz.id}">${qz.title}</option>`).join("");
-      onQuizChange();
-    }
-
-    function onQuizChange() {
-      const quizzes = getQuizzes();
-      const selectedId = document.getElementById("quiz-select").value;
-      const qz = quizzes.find(x => x.id === selectedId);
-      if (!qz) return;
-
-      document.getElementById("quiz-desc-text").textContent =
-        qz.desc || "حدد القسم ومدة الإجابة لكل سؤال ثم ابدأ.";
-
-      if (qz.time) {
-        const timeSel = document.getElementById("time-select");
-        const exists = Array.from(timeSel.options).some(o => Number(o.value) === Number(qz.time));
-        if (exists) timeSel.value = String(qz.time);
-      }
-
-      if (qz.category && qz.category !== "الكل") {
-        const catSel = document.getElementById("category-select");
-        const exists = Array.from(catSel.options).some(o => o.value === qz.category);
-        if (exists) catSel.value = qz.category;
-      }
-    }
-
-    let pool = [], idx = 0, score = 0, timerId = null, timeLeft = 30, reviews = [];
-
-    function startQuiz() {
-      const quizId = document.getElementById("quiz-select").value;
-      const cat = document.getElementById("category-select").value;
-      timeLeft = parseInt(document.getElementById("time-select").value, 10) || 30;
-
-      const quizzes = getQuizzes();
-      const currentQuiz = quizzes.find(x => x.id === quizId);
-      const all = getQuestions();
-
-      let filtered = all.filter(q => {
-        const matchQuiz = !quizId || quizId === "general" || q.quizId === quizId;
-        const matchCat = cat === "الكل" || q.category === cat;
-        return matchQuiz && matchCat;
-      });
-
-      if (filtered.length === 0) {
-        filtered = cat === "الكل" ? [...all] : all.filter(q => q.category === cat);
-      }
-      if (filtered.length === 0) filtered = [...all];
-
-      if (currentQuiz && Number(currentQuiz.limit) > 0 && filtered.length > Number(currentQuiz.limit)) {
-        filtered = filtered.slice(0, Number(currentQuiz.limit));
-      }
-
-      pool = filtered;
-      idx = 0;
-      score = 0;
-      reviews = [];
-
-      document.getElementById("setup-box").classList.add("hidden");
-      document.getElementById("result-box").classList.add("hidden");
-      document.getElementById("quiz-box").classList.remove("hidden");
-      showQuestion();
-    }
-
-    function showQuestion() {
-      clearInterval(timerId);
-      const q = pool[idx];
-      let currentSec = timeLeft;
-
-      document.getElementById("q-progress").textContent = `السؤال ${idx + 1} من ${pool.length} • ${q.category}`;
-      document.getElementById("q-timer").textContent = `${currentSec}ث`;
-      document.getElementById("progress-fill").style.width = `${((idx + 1) / pool.length) * 100}%`;
-      document.getElementById("q-text").textContent = q.question;
-      document.getElementById("feedback-box").classList.add("hidden");
-      document.getElementById("next-btn").classList.add("hidden");
-
-      const optsBox = document.getElementById("options-box");
-      optsBox.innerHTML = "";
-      const activeOptions = (q.options || []).slice(0, q.optCount || q.options.length);
-
-      activeOptions.forEach((opt, i) => {
-        const btn = document.createElement("button");
-        btn.className = "option-btn";
-        btn.textContent = opt;
-        btn.onclick = () => selectAnswer(i, btn, activeOptions);
-        optsBox.appendChild(btn);
-      });
-
-      timerId = setInterval(() => {
-        currentSec--;
-        document.getElementById("q-timer").textContent = `${currentSec}ث`;
-        if (currentSec <= 0) {
-          clearInterval(timerId);
-          selectAnswer(-1, null, activeOptions);
-        }
-      }, 1000);
-    }
-
-    function selectAnswer(chosen, clickedBtn, activeOptions) {
-      clearInterval(timerId);
-      const q = pool[idx];
-      const buttons = document.querySelectorAll(".option-btn");
-      buttons.forEach(b => (b.disabled = true));
-
-      const correctIndex = Math.min(Number(q.answer || 0), activeOptions.length - 1);
-      const isCorrect = chosen === correctIndex;
-      if (isCorrect) score++;
-
-      if (clickedBtn) {
-        clickedBtn.classList.add(isCorrect ? "correct" : "wrong");
-      }
-      if (buttons[correctIndex]) {
-        buttons[correctIndex].classList.add("correct");
-      }
-
-      const fb = document.getElementById("feedback-box");
-      fb.classList.remove("hidden");
-      const statusText = isCorrect
-        ? "إجابة صحيحة!"
-        : chosen === -1
-        ? "انتهى الوقت المحدد للسؤال."
-        : "إجابة غير صحيحة.";
-      fb.innerHTML = `<strong>${statusText}</strong><br>${q.explanation || ""}`;
-
-      reviews.push({
-        question: q.question,
-        chosenText: chosen >= 0 ? activeOptions[chosen] : "لم يتم الاختيار",
-        correctText: activeOptions[correctIndex],
-        isCorrect
-      });
-
-      const nextBtn = document.getElementById("next-btn");
-      nextBtn.textContent = idx + 1 < pool.length ? "السؤال التالي" : "عرض النتيجة";
-      nextBtn.classList.remove("hidden");
-    }
-
-    function nextQuestion() {
-      idx++;
-      if (idx < pool.length) showQuestion();
-      else showResult();
-    }
-
-    function showResult() {
-      document.getElementById("quiz-box").classList.add("hidden");
-      document.getElementById("result-box").classList.remove("hidden");
-      document.getElementById("score-text").textContent = `نتيجتك: ${score} من ${pool.length}`;
-      const rev = document.getElementById("review-list");
-      rev.innerHTML = reviews
-        .map(
-          (r, i) => `
-          <div class="review-item">
-            <div><strong>${i + 1}. ${r.question}</strong></div>
-            <div style="color: var(--muted); font-size: 0.94rem;">
-              اختيارك: ${r.chosenText} — الإجابة الصحيحة: <strong>${r.correctText}</strong>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    populateQuizzes();
+    renderChannels();
     renderAds();
   </script>
 </body>
